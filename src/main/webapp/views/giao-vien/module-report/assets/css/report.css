@@ -1,0 +1,26 @@
+/* CSS của module-report: thẻ số liệu, thanh biểu đồ, kiểu trang in */
+.report-card { border: 1px solid var(--line); border-radius: .6rem; background: var(--card); padding: .9rem 1rem; height: 100%; }
+.report-card-value { font-size: 1.9rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.report-card-label { color: var(--muted); font-size: .9rem; margin-top: .25rem; }
+
+.bar { height: .6rem; background: #e3e8e2; border-radius: .3rem; overflow: hidden; min-width: 4rem; }
+.bar > span { display: block; height: 100%; background: var(--accent); border-radius: .3rem; }
+
+.print-body { background: #fff; }
+.print-header { border-bottom: 2px solid #000; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.print-org { text-transform: uppercase; letter-spacing: .02em; font-size: .85rem; margin: 0 0 .25rem; }
+.print-title { font-size: 1.6rem; font-weight: 700; margin: 0 0 .75rem; }
+.print-footer { display: flex; justify-content: space-around; text-align: center; margin-top: 3rem; page-break-inside: avoid; }
+.print-sign { color: var(--muted); font-size: .85rem; margin-top: 3.5rem; }
+
+@media print {
+  .no-print { display: none !important; }
+  body, .print-body { background: #fff !important; }
+  .container-xl { max-width: 100% !important; padding: 0 !important; }
+  .bar { border: 1px solid #999; }
+  .bar > span { background: #444 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .report-card { break-inside: avoid; }
+  table { break-inside: auto; }
+  tr { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
